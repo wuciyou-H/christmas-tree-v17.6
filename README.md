@@ -1,39 +1,47 @@
-# christmas-tree · v17.6
+# christmas-tree-v17.6 · 豪华圣诞树
 
-一棵会呼吸的粒子圣诞树。纯前端单文件，无依赖，打开 `index.html` 即可运行。
+在线地址：https://wuciyou-h.github.io/christmas-tree-v17.6/
+仓库：https://github.com/wuciyou-H/christmas-tree-v17.6
 
-## 效果
+本仓库内容为开源项目 **Grand Luxury Tree v17.6.5** 的单文件页面，原仓库：
+https://github.com/Hwescon/christmas-tree-v17.6
 
-- 3D 旋转粒子树体（约 2000+ 粒子，按纵深透视缩放）
-- 螺旋缠绕的彩灯，逐点呼吸闪烁
-- 顶部金色五角星，带十字光芒与光晕
-- 飘雪、星空、地面光晕
-- 鼠标移动 / 手指滑动可改变观察角度
-- 自适应窗口尺寸，支持移动端
+原始来源：飞书文档《12.13号圣诞树代码🎄V17.6版本》
+https://my.feishu.cn/wiki/XJlawBeOOiBFStk7yAfcYYcXngk
+（原仓库说明：该文档导出的代码有 5 处换行被吞，导致注释吃掉下一行、脚本语法错误，已修复后才可运行）
+
+## 功能
+
+- Three.js 3D 金色饰球圣诞树，聚合 / 散开（星云）两种形态
+- 上传自己的照片挂到树上，做成一棵"回忆树"
+- 手势控制（MediaPipe Hands）：张开手掌散开、握拳聚合、捏合抓照片，需摄像头权限
+- 键盘：空格聚合、Z 散开、X 抓照片、方向键旋转
+- 可调：祝福语文字与字体、粒子/星尘/雪花密度、背景音乐、雪花速度与大小
+- 桌面与手机同一份文件，手机端左侧长面板自动收为底部抽屉
 
 ## 本地运行
 
-直接双击 `index.html`，或：
+必须走 http（摄像头与模块加载都需要安全上下文，`file://` 不行）：
 
-```bash
-python -m http.server 8765
-# 浏览器打开 http://127.0.0.1:8765
+```powershell
+cd C:\Users\伍次友\Doubao\chats\2026-12-03\new-chat\christmas-tree-v17.6
+python -m http.server 8765 --bind 127.0.0.1
+# 浏览器打开 http://127.0.0.1:8765/index.html
 ```
 
-## 部署到 GitHub Pages
+## 依赖
 
-1. 新建仓库并把本目录内容推上去（`main` 分支）
-2. 仓库 Settings → Pages → Source 选择 `Deploy from a branch`，分支 `main`、目录 `/ (root)`
-3. 等待约 1 分钟，访问 `https://<用户名>.github.io/<仓库名>/`
+- three@0.160（jsdelivr）
+- @mediapipe/tasks-vision@0.10.3（jsdelivr + Google 模型）
+- Google Fonts
 
-## 可调参数
+首次加载依赖 CDN，网络差会停在 `SYSTEM INITIALIZING`；GitHub Pages 走 https，摄像头权限正常。
 
-`index.html` 内 `build()` 函数：
+## 文件
 
-| 参数 | 说明 |
-| --- | --- |
-| `density` | 树体粒子数量（性能与细腻度的平衡） |
-| `geo.treeH` | 树高占屏比例 |
-| `geo.baseR` | 底部半径 |
-| `buoys` 数量 | 彩灯密度 |
-| `rot = time * 0.55` | 自转速度 |
+- `index.html` —— 上游修复版单文件应用（桌面/手机同一份）
+- `canvas-particle-tree.html` —— 早前自制的轻量版粒子圣诞树（零依赖、无摄像头），可作替代
+
+## 许可
+
+上游仓库未附 License 文件，代码源自公开飞书文档分享；此处仅作个人页面托管，保留原出处链接。
